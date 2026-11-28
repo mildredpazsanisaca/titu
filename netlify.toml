@@ -1,0 +1,40 @@
+[build]
+  command = "npm run build"
+  publish = "dist"
+
+[build.environment]
+  # vite pide ^20.19 || >=22.12; vitest ^22.12 || ^24 || >=26.
+  NODE_VERSION = "24"
+
+# Un asset que ya no existe (despliegue anterior) debe dar 404, no el index.html con 200.
+[[redirects]]
+  from = "/assets/*"
+  to = "/index.html"
+  status = 404
+
+# SPA: el resto de rutas las resuelve React.
+[[redirects]]
+  from = "/*"
+  to = "/index.html"
+  status = 200
+
+[[headers]]
+  for = "/*"
+  [headers.values]
+    # Clerk: *.clerk.accounts.dev es la instancia de desarrollo. Con una instancia de
+    # produccion hay que anadir su dominio (p. ej. https://clerk.tudominio.com) en
+    # script-src, connect-src y form-action.
+    # style-src 'unsafe-inline': lo necesitan Clerk y React Flow.
+    # La telemetria de Clerk (clerk-telemetry.com) es opcional: se puede quitar.
+    Content-Security-Policy = "default-src 'self'; script-src 'self' https://*.clerk.accounts.dev https://challenges.cloudflare.com https://*.protect.clerk.com; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob: https://img.clerk.com https://*.supabase.co; font-src 'self' data:; connect-src 'self' https://*.clerk.accounts.dev https://*.protect.clerk.com:* https://clerk-telemetry.com https://*.clerk-telemetry.com https://*.supabase.co wss://*.supabase.co; worker-src 'self' blob:; frame-src https://challenges.cloudflare.com https://*.protect.clerk.com; object-src 'none'; base-uri 'self'; form-action 'self' https://*.clerk.accounts.dev; frame-ancestors 'none'; upgrade-insecure-requests"
+    X-Content-Type-Options = "nosniff"
+    X-Frame-Options = "DENY"
+    Referrer-Policy = "strict-origin-when-cross-origin"
+    Permissions-Policy = "camera=(), microphone=(), geolocation=(), payment=(), usb=()"
+    Strict-Transport-Security = "max-age=31536000"
+
+# Vite pone un hash en el nombre de estos archivos.
+[[headers]]
+  for = "/assets/*"
+  [headers.values]
+    Cache-Control = "public, max-age=31536000, immutable"

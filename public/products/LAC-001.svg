@@ -1,0 +1,7 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 200 200">
+<rect width="200" height="200" fill="#e8eeff"/>
+<ellipse cx="100" cy="180" rx="58" ry="8" fill="#0a1440" opacity=".15"/>
+<path d="M62 62l20-34h36l20 34z" fill="#a9c4ff"/><rect x="82" y="20" width="36" height="12" fill="#0047ff"/>
+<rect x="62" y="62" width="76" height="116" rx="4" fill="#fff"/><rect x="62" y="104" width="76" height="46" fill="#0047ff"/>
+<text x="100" y="93" font-family="Arial, sans-serif" font-weight="900" text-anchor="middle" font-size="19" fill="#0047ff">LECHE</text><text x="100" y="126" font-family="Arial, sans-serif" font-weight="900" text-anchor="middle" font-size="14" fill="#fff">ENTERA</text><text x="100" y="143" font-family="Arial, sans-serif" font-weight="900" text-anchor="middle" font-size="13" fill="#ffd500">1 L</text>
+</svg>

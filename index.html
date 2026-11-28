@@ -1,49 +1,12 @@
 <!doctype html>
 <html lang="es">
-<head>
-  <meta charset="utf-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>Mi tablero Kanban</title>
-  <link rel="stylesheet" href="styles.css">
-</head>
-<body>
-  <header>
-    <h1>Mi tablero</h1>
-    <input id="search" type="search" placeholder="Buscar tarjetas…" aria-label="Buscar tarjetas">
-    <button id="export" type="button">Exportar copia</button>
-    <button id="import" type="button">Importar copia</button>
-    <input id="import-file" type="file" accept=".json,application/json" hidden>
-  </header>
-
-  <p id="notice" role="alert" hidden></p>
-
-  <main id="board"></main>
-
-  <dialog id="card-dialog">
-    <form method="dialog" id="card-form">
-      <h2>Editar tarjeta</h2>
-      <label>Título <input name="title" required maxlength="200"></label>
-      <label>Descripción <textarea name="description" rows="4"></textarea></label>
-      <label>Lista <select name="list"></select></label>
-      <label>Etiqueta
-        <select name="label">
-          <option value="">Sin etiqueta</option>
-          <option value="red">Urgente</option>
-          <option value="yellow">Importante</option>
-          <option value="green">Personal</option>
-          <option value="blue">Estudio</option>
-        </select>
-      </label>
-      <label>Fecha límite <input name="due" type="date"></label>
-      <div class="actions">
-        <button type="button" value="delete" class="danger">Eliminar</button>
-        <span></span>
-        <button type="button" value="cancel">Cancelar</button>
-        <button value="save" class="primary">Guardar</button>
-      </div>
-    </form>
-  </dialog>
-
-  <script src="app.js"></script>
-</body>
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>TiTu — operación de tienda</title>
+  </head>
+  <body>
+    <div id="root"></div>
+    <script type="module" src="/src/main.tsx"></script>
+  </body>
 </html>
