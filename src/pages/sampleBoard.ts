@@ -40,56 +40,97 @@ async function fillBoard(repo: Repo, boardId: string): Promise<void> {
   const doing = open[1] ?? todo;
   const now = today();
 
-  const design = makeCard(boardId, {
-    title: 'Fijar precios gancho',
-    description: 'Abre la tarjeta para editar fechas, etiquetas y la lista de tareas.',
+  const check = (...items: [text: string, done: boolean][]) =>
+    items.map(([text, done]) => ({ id: crypto.randomUUID(), text, done }));
+
+  const receive = makeCard(boardId, {
+    title: 'Recibir camión de CEDIS',
+    description: 'Abre la tarjeta para ver los pasos, el turno responsable y las fechas.',
+    list_id: todo?.id ?? null,
+    color: 'blue',
+    priority: 'high',
+    start_date: now,
+    due_date: now,
+    tags: [{ name: 'Almacén', color: 'blue' }],
+    assignees: ['Almacenista'],
+    checklist: check(
+      ['Cotejar tarimas contra la remisión', false],
+      ['Revisar daños y temperatura', false],
+      ['Reportar faltantes y sobrantes', false],
+    ),
+    position: 0,
+  });
+  const prices = makeCard(boardId, {
+    title: 'Cambiar etiquetas de precio',
     list_id: todo?.id ?? null,
     color: 'yellow',
     priority: 'high',
-    start_date: now,
-    due_date: addDays(now, 5),
+    due_date: addDays(now, 1),
     tags: [{ name: 'Precios', color: 'yellow' }],
-    assignees: ['Compras'],
-    checklist: [
-      { id: crypto.randomUUID(), text: 'Comparar precios de la competencia', done: true },
-      { id: crypto.randomUUID(), text: 'Validar margen por producto', done: false },
-    ],
-    position: 0,
+    assignees: ['Jefe de turno'],
+    checklist: check(['Imprimir etiquetas', true], ['Colocar en anaquel', false], ['Verificar en caja', false]),
+    position: 1,
   });
-  const idea = makeCard(boardId, {
-    title: 'Ideas de exhibición por volumen 📦',
+  const expiry = makeCard(boardId, {
+    title: 'Revisar caducidades en lácteos 🥛',
     list_id: todo?.id ?? null,
     shape: 'sticky',
     color: 'orange',
-    tags: [{ name: 'Exhibición', color: 'orange' }],
-    position: 1,
-  });
-  const build = makeCard(boardId, {
-    title: 'Imprimir cartelería de precios',
-    list_id: doing?.id ?? null,
-    shape: 'square',
-    color: 'blue',
     priority: 'medium',
-    due_date: addDays(now, 10),
-    tags: [{ name: 'Marketing', color: 'blue' }],
+    due_date: now,
+    tags: [{ name: 'Merma', color: 'orange' }],
+    assignees: ['Auxiliar de piso'],
     position: 2,
   });
-  const kickoff = makeCard(boardId, {
-    title: 'Proveedor confirmado',
+  const restock = makeCard(boardId, {
+    title: 'Reponer básicos en caja abierta',
+    list_id: doing?.id ?? null,
+    color: 'white',
+    priority: 'high',
+    tags: [{ name: 'Reposición', color: 'purple' }],
+    assignees: ['Reponedor'],
+    checklist: check(['Aceite y arroz', true], ['Leche y huevo', false], ['Rotar: primero en caducar, primero en salir', false]),
+    position: 0,
+  });
+  const island = makeCard(boardId, {
+    title: 'Armar isla de ofertas',
+    list_id: doing?.id ?? null,
+    shape: 'square',
+    color: 'yellow',
+    priority: 'medium',
+    due_date: addDays(now, 2),
+    tags: [{ name: 'Exhibición', color: 'orange' }],
+    assignees: ['Auxiliar de piso'],
+    position: 1,
+  });
+  const cash = makeCard(boardId, {
+    title: 'Arqueo de caja de apertura',
+    list_id: done?.id ?? null,
+    color: 'green',
+    tags: [{ name: 'Caja', color: 'green' }],
+    assignees: ['Cajero'],
+    checklist: check(['Contar fondo', true], ['Firmar corte', true]),
+    position: 0,
+  });
+  const opening = makeCard(boardId, {
+    title: 'Apertura de tienda lista',
     list_id: done?.id ?? null,
     shape: 'circle',
     color: 'green',
-    tags: [{ name: 'Abasto', color: 'green' }],
+    tags: [{ name: 'Apertura', color: 'green' }],
+    assignees: ['Encargado de tienda'],
+    position: 1,
   });
-  const loose = makeCard(boardId, {
-    title: 'Reponer básicos antes del fin de semana',
+  const cleaning = makeCard(boardId, {
+    title: 'Limpiar pasillos y retirar cartón',
     shape: 'sticky',
     color: 'pink',
+    tags: [{ name: 'Limpieza', color: 'pink' }],
     x: Math.min(0, ...ordered.map(list => list.x)) - 280,
     y: Math.min(0, ...ordered.map(list => list.y)) + 80,
   });
 
-  const cards = [design, idea, build, kickoff, loose];
+  const cards = [receive, prices, expiry, restock, island, cash, opening, cleaning];
   const placed: Card[] = cards.filter(card => card.list_id === null);
   // stackInList recoloca las tarjetas dentro de cada marco y renumera position.
   const resized: List[] = ordered.map(list => {
@@ -101,12 +142,12 @@ async function fillBoard(repo: Repo, boardId: string): Promise<void> {
   const connector: Connector = {
     id: crypto.randomUUID(),
     board_id: boardId,
-    source_id: design.id,
-    target_id: build.id,
+    source_id: receive.id,
+    target_id: restock.id,
     source_handle: 'right',
     target_handle: 'left',
     kind: 'blocks',
-    label: 'precio primero',
+    label: 'antes de',
   };
 
   // El orden respeta las claves foráneas: listas, tarjetas y por último conectores.
@@ -116,7 +157,7 @@ async function fillBoard(repo: Repo, boardId: string): Promise<void> {
 }
 
 export async function createSampleBoard(repo: Repo): Promise<Board> {
-  const board = await repo.createBoard('Campaña semanal de ofertas');
+  const board = await repo.createBoard('Operación diaria de tienda');
   try {
     await fillBoard(repo, board.id);
   } catch (error) {
