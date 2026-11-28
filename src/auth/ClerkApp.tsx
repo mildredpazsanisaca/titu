@@ -30,7 +30,7 @@ export function ClerkApp() {
     <ClerkProvider publishableKey={clerkKey} localization={esLocalization} afterSignOutUrl="/">
       <ClerkLoading>
         <div className="auth-screen" role="status">
-          <p>Cargando FigBan…</p>
+          <p>Cargando TiTu…</p>
         </div>
       </ClerkLoading>
       <ClerkFailed>

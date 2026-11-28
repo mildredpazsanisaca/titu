@@ -19,7 +19,7 @@ export function Welcome() {
         ))}
       </ul>
       <div className="welcome-panel">
-        <h1>FigBan</h1>
+        <h1>TiTu</h1>
         <p>Las tareas del equipo de tienda en un solo tablero: recibo, reposición, precios, caja y limpieza.</p>
         <div className="welcome-actions">
           <SignInButton mode="modal">

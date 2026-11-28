@@ -1,7 +1,7 @@
 import { useCallback, useEffect, useState, type FormEvent, type ReactNode } from 'react';
 import type { Board, Repo } from '../types';
 import { errorMessage } from './errorMessage';
-import { createSampleBoard } from './sampleBoard';
+import { createAssistantBoard, createManagerBoard } from './sampleBoard';
 import './pages.css';
 
 interface Props {
@@ -67,7 +67,7 @@ export function BoardListPage({ repo, account }: Props) {
   return (
     <main className="list-page">
       <header className="list-header">
-        <h1>Mis tableros</h1>
+        <h1>TiTu · Mis tableros</h1>
         {account}
       </header>
 
@@ -81,8 +81,11 @@ export function BoardListPage({ repo, account }: Props) {
           maxLength={120}
         />
         <button type="submit" className="btn btn-primary" disabled={busy}>Crear tablero</button>
-        <button type="button" className="btn" disabled={busy} onClick={() => void create(() => createSampleBoard(repo))}>
-          Crear tablero de ejemplo
+        <button type="button" className="btn" disabled={busy} onClick={() => void create(() => createAssistantBoard(repo))}>
+          Plantilla: asistente polivalente
+        </button>
+        <button type="button" className="btn" disabled={busy} onClick={() => void create(() => createManagerBoard(repo))}>
+          Plantilla: administrador de tienda
         </button>
       </form>
 
@@ -100,7 +103,7 @@ export function BoardListPage({ repo, account }: Props) {
         <div className="page-state">
           <p className="page-state-emoji" aria-hidden="true">🗒️</p>
           <h2>Aún no tienes tableros</h2>
-          <p>Crea el primero o prueba con el tablero de ejemplo.</p>
+          <p>Crea el primero o empieza con la plantilla de tu puesto.</p>
         </div>
       ) : (
         <ul className="board-grid">
