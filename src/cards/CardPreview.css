@@ -1,0 +1,82 @@
+.card-preview {
+  display: flex; flex-direction: column; width: 100%; height: 100%; min-width: 0; overflow: hidden;
+  border: 1px solid rgb(0 0 0 / 10%); border-radius: var(--radius); box-shadow: var(--shadow);
+  background: var(--c-white); color: var(--text); text-align: left; font-size: 12px; line-height: 1.3;
+}
+.card-preview.color-yellow { background: var(--c-yellow); }
+.card-preview.color-pink { background: var(--c-pink); }
+.card-preview.color-purple { background: var(--c-purple); }
+.card-preview.color-blue { background: var(--c-blue); }
+.card-preview.color-green { background: var(--c-green); }
+.card-preview.color-orange { background: var(--c-orange); }
+.card-preview.shape-sticky { border-radius: 3px; box-shadow: 0 6px 14px rgb(0 0 0 / 16%); }
+
+.card-preview-cover { flex: 0 1 44px; min-height: 0; overflow: hidden; }
+.shape-square .card-preview-cover, .shape-sticky .card-preview-cover { flex-basis: 70px; }
+.card-preview-cover > * { display: block; width: 100%; height: 100%; }
+.card-preview-cover img { width: 100%; height: 100%; object-fit: cover; -webkit-user-drag: none; }
+
+.card-preview-body {
+  display: flex; flex: 1 0 28px; flex-direction: column; gap: 5px;
+  height: 0; overflow: hidden; padding: 8px 10px 4px;
+}
+.card-preview-body > * { flex-shrink: 0; }
+.card-preview-title {
+  display: -webkit-box; -webkit-box-orient: vertical; -webkit-line-clamp: 2; line-clamp: 2;
+  overflow: hidden; overflow-wrap: anywhere; font-size: 14px; font-weight: 600;
+}
+.shape-rect .card-preview-cover ~ .card-preview-body .card-preview-title { -webkit-line-clamp: 1; line-clamp: 1; }
+.card-preview-check { color: #067647; }
+.card-preview-row { display: flex; flex-wrap: wrap; gap: 4px; min-width: 0; }
+.card-preview-tag, .card-preview-priority, .card-preview-date {
+  max-width: 100%; overflow: hidden; padding: 1px 6px; border: 1px solid rgb(0 0 0 / 18%);
+  border-radius: 999px; background: rgb(255 255 255 / 75%); font-size: 11px;
+  text-overflow: ellipsis; white-space: nowrap;
+}
+.card-preview-tag.color-white { background: var(--c-white); }
+.card-preview-tag.color-yellow { background: var(--c-yellow); }
+.card-preview-tag.color-pink { background: var(--c-pink); }
+.card-preview-tag.color-purple { background: var(--c-purple); }
+.card-preview-tag.color-blue { background: var(--c-blue); }
+.card-preview-tag.color-green { background: var(--c-green); }
+.card-preview-tag.color-orange { background: var(--c-orange); }
+.card-preview-priority { font-weight: 600; }
+.card-preview-priority.priority-low { color: #175cd3; }
+.card-preview-priority.priority-medium { color: #93370d; }
+.card-preview-priority.priority-high { color: #b42318; border-color: currentColor; }
+.card-preview-date.is-overdue { background: var(--danger); border-color: var(--danger); color: #fff; font-weight: 600; }
+
+.card-preview-footer {
+  display: flex; flex: 0 0 auto; flex-wrap: wrap; align-items: center; gap: 4px 8px;
+  max-height: 52px; overflow: hidden; padding: 4px 10px 8px; font-size: 11px;
+}
+.card-preview-stat { display: inline-flex; align-items: center; gap: 3px; }
+.card-preview-stat svg {
+  width: 13px; height: 13px; fill: none; stroke: currentColor; stroke-width: 1.3;
+  stroke-linecap: round; stroke-linejoin: round;
+}
+.card-preview-progress { width: 36px; height: 6px; accent-color: var(--accent); }
+.card-preview-avatars { display: inline-flex; margin-left: auto; padding-left: 4px; }
+.card-preview-avatar {
+  display: inline-grid; place-items: center; width: 22px; height: 22px; margin-left: -4px;
+  border: 2px solid #fff; border-radius: 50%; background: var(--text); color: #fff;
+  font-size: 9px; font-weight: 600;
+}
+
+/* Círculo: todo centrado dentro de la zona segura. */
+.card-preview.shape-circle {
+  align-items: center; justify-content: center; gap: 2px;
+  padding: 7% 13% 9%; border-radius: 50%; text-align: center;
+}
+.shape-circle .card-preview-cover { flex: 0 1 34px; width: 34px; border-radius: 8px; }
+.shape-circle .card-preview-body {
+  flex: 0 1 auto; align-items: center; gap: 3px; width: 100%; height: auto; min-height: 36px; padding: 0;
+}
+.shape-circle .card-preview-title { max-width: 100%; }
+.shape-circle .card-preview-row { justify-content: center; }
+.shape-circle .card-preview-footer {
+  justify-content: center; gap: 2px 6px; max-width: 85%; max-height: 40px; padding: 2px 0 0;
+}
+.shape-circle .card-preview-avatars { margin-left: 0; }
+.shape-circle .card-preview-avatar { width: 18px; height: 18px; font-size: 8px; }
+.shape-circle .card-preview-progress { width: 26px; }

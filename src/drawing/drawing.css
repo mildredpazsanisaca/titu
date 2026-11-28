@@ -1,0 +1,127 @@
+/* Trazos: por encima de tarjetas (incluidas las seleccionadas) y sin bloquear eventos. */
+.drawing-svg {
+  position: absolute;
+  top: 0;
+  left: 0;
+  overflow: visible;
+  pointer-events: none;
+  z-index: 100000;
+}
+
+.drawing-overlay {
+  position: absolute;
+  inset: 0;
+  z-index: 10;
+  pointer-events: all;
+  touch-action: none;
+  user-select: none;
+  -webkit-user-select: none;
+  -webkit-touch-callout: none;
+}
+.drawing-overlay--draw { cursor: crosshair; }
+.drawing-overlay--erase { cursor: cell; }
+
+.drawing-toolbar {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 8px;
+  width: max-content;
+  max-width: calc(100% - 30px);
+  pointer-events: none;
+}
+
+.drawing-toolbar__bar {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 4px;
+  max-width: 100%;
+  padding: 6px;
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  box-shadow: var(--shadow);
+  pointer-events: all;
+}
+
+.drawing-toolbar__tool { min-width: 44px; min-height: 44px; border-color: transparent; }
+
+.drawing-toolbar svg {
+  width: 22px;
+  height: 22px;
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 1.8;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+
+.drawing-toolbar__pen { column-gap: 12px; }
+.drawing-toolbar__set { display: flex; flex-wrap: wrap; justify-content: center; }
+
+.drawing-toolbar__option {
+  display: grid;
+  place-items: center;
+  width: 34px;
+  height: 34px;
+  padding: 0;
+  border: 2px solid transparent;
+  border-radius: 8px;
+  background: transparent;
+  cursor: pointer;
+}
+.drawing-toolbar__option:hover { background: var(--surface-2); }
+.drawing-toolbar__option[aria-pressed="true"] { border-color: var(--accent); background: var(--surface-2); }
+
+.drawing-toolbar__swatch {
+  display: grid;
+  place-items: center;
+  width: 22px;
+  height: 22px;
+  border: 1px solid rgb(0 0 0 / 25%);
+  border-radius: 50%;
+}
+/* Marca de selección legible sobre cualquier color. */
+.drawing-toolbar__swatch svg {
+  width: 16px;
+  height: 16px;
+  stroke: #ffffff;
+  stroke-width: 3;
+  filter: drop-shadow(0 0 1.5px #000000);
+}
+.drawing-toolbar__dot { border-radius: 50%; background: var(--text); }
+
+.drawing-toolbar [data-tip] { position: relative; }
+.drawing-toolbar [data-tip]::after {
+  content: attr(data-tip);
+  position: absolute;
+  bottom: calc(100% + 10px);
+  left: 50%;
+  transform: translateX(-50%);
+  z-index: 1;
+  padding: 4px 8px;
+  border-radius: 6px;
+  background: var(--text);
+  color: #ffffff;
+  font-size: 12px;
+  white-space: nowrap;
+  pointer-events: none;
+  opacity: 0;
+  visibility: hidden;
+}
+.drawing-toolbar [data-tip]:focus-visible::after { opacity: 1; visibility: visible; }
+@media (hover: hover) {
+  .drawing-toolbar [data-tip]:hover::after { opacity: 1; visibility: visible; transition: opacity 0.15s 0.3s; }
+}
+
+/* En pantallas estrechas la barra sube para no tapar el minimapa ni los controles. */
+@media (max-width: 860px) {
+  .react-flow__panel.drawing-toolbar {
+    top: 0;
+    bottom: auto;
+    flex-direction: column-reverse;
+    margin: 10px 15px;
+  }
+  .drawing-toolbar [data-tip]::after { top: calc(100% + 10px); bottom: auto; }
+}

@@ -1,0 +1,35 @@
+import { SignInButton, SignUpButton } from '@clerk/react';
+import './auth.css';
+
+const NOTES = [
+  { text: 'Ideas 💡', color: 'yellow' },
+  { text: 'En marcha 🚀', color: 'blue' },
+  { text: '¡Hecho! 🎉', color: 'green' },
+  { text: 'Dibuja ✏️', color: 'pink' },
+] as const;
+
+export function Welcome() {
+  return (
+    <main className="auth-screen">
+      <ul className="welcome-notes" aria-hidden="true">
+        {NOTES.map(note => (
+          <li key={note.color} className="welcome-note" style={{ background: `var(--c-${note.color})` }}>
+            {note.text}
+          </li>
+        ))}
+      </ul>
+      <div className="welcome-panel">
+        <h1>FigBan</h1>
+        <p>Tu tablero creativo: tarjetas, notas, dibujos y conexiones en un mismo lienzo.</p>
+        <div className="welcome-actions">
+          <SignInButton mode="modal">
+            <button type="button" className="btn">Iniciar sesión</button>
+          </SignInButton>
+          <SignUpButton mode="modal">
+            <button type="button" className="btn btn-primary">Crear cuenta</button>
+          </SignUpButton>
+        </div>
+      </div>
+    </main>
+  );
+}

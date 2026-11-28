@@ -1,0 +1,162 @@
+/* Lienzo. Los estilos de React Flow viven en @layer xyflow: estas reglas los sobrescriben. */
+.cv-root { position: relative; width: 100%; height: 100%; overflow: hidden; touch-action: none; }
+
+.cv.cv--tool-card .react-flow__pane::before,
+.cv.cv--tool-frame .react-flow__pane::before { cursor: crosshair; }
+
+/* ---------- Tarjetas ---------- */
+.cv-card {
+  position: relative; width: 100%; height: 100%; border-radius: var(--radius);
+  transition: rotate 0.2s var(--spring), scale 0.2s var(--spring), box-shadow 0.2s;
+}
+.cv-card--sticky { border-radius: 3px; }
+.cv-card--circle { border-radius: 50%; }
+.cv-card__content { width: 100%; height: 100%; }
+
+.react-flow__node-card.selected .cv-card,
+.react-flow__node-card:focus-visible .cv-card { outline: 3px solid var(--accent); outline-offset: 2px; }
+.react-flow__node-card:focus-visible { outline: none; }
+
+.react-flow__node-card.dragging .cv-card { rotate: 3deg; scale: 1.05; box-shadow: var(--shadow-lift); }
+.react-flow__node-card.cv-dropped .cv-card { animation: cv-drop 0.45s ease-out; }
+.react-flow__node-card.cv-highlight .cv-card {
+  outline: 4px solid var(--accent); outline-offset: 4px; animation: cv-pulse 0.6s ease-in-out 3;
+}
+
+@keyframes cv-drop {
+  0% { rotate: 3deg; scale: 1.05; box-shadow: var(--shadow-lift); }
+  40% { rotate: -1.5deg; scale: 0.95; }
+  70% { rotate: 0.5deg; scale: 1.02; }
+  100% { rotate: 0deg; scale: 1; }
+}
+@keyframes cv-pulse { 50% { scale: 1.08; box-shadow: var(--shadow-lift); } }
+
+/* ---------- Conectores desde las tarjetas ---------- */
+.react-flow__handle.cv-handle {
+  width: 12px; height: 12px; background: var(--accent); border: 2px solid var(--surface);
+  opacity: 0; transition: opacity 0.15s;
+}
+.cv-handle::after { content: ''; position: absolute; inset: -8px; border-radius: 50%; }
+.react-flow__node-card:hover .cv-handle,
+.react-flow__node-card.selected .cv-handle,
+.react-flow__node-card:focus-within .cv-handle,
+.react-flow__handle.cv-handle.connectingfrom,
+.react-flow__handle.cv-handle.connectingto { opacity: 1; }
+.cv.cv--tool-draw .react-flow__handle.cv-handle,
+.cv.cv--tool-erase .react-flow__handle.cv-handle { visibility: hidden; }
+
+/* ---------- Marcos (listas) ---------- */
+.cv-frame {
+  position: relative; width: 100%; height: 100%;
+  border: 2px solid rgb(0 0 0 / 12%); border-radius: 16px; pointer-events: none;
+}
+.cv-frame--done { border: 2px dashed rgb(0 0 0 / 45%); }
+.cv-frame--selected { border-color: var(--accent); }
+.cv-frame__bg { position: absolute; inset: 0; border-radius: 14px; opacity: 0.28; }
+.cv-frame__header {
+  position: relative; display: flex; align-items: center; gap: 4px;
+  height: 56px; padding: 0 8px; border-radius: 14px 14px 0 0;
+  border-bottom: 1px solid rgb(0 0 0 / 10%); pointer-events: all; cursor: grab;
+}
+.react-flow__node-frame.dragging .cv-frame { box-shadow: var(--shadow-lift); }
+.react-flow__node-frame.dragging .cv-frame__header { cursor: grabbing; }
+.react-flow__node-frame:focus-visible { outline: 3px solid var(--accent); outline-offset: 3px; }
+.cv-frame__grip { flex: none; padding: 0 4px; color: var(--muted); user-select: none; }
+.cv-frame__title {
+  flex: 1; min-width: 0; padding: 6px; font-weight: 700; text-overflow: ellipsis;
+  background: transparent; border: 1px solid transparent; border-radius: 6px;
+}
+.cv-frame__title:hover { border-color: rgb(0 0 0 / 20%); }
+.cv-frame__title:focus { background: var(--surface); border-color: var(--accent); cursor: text; }
+.cv-frame__count {
+  flex: none; min-width: 26px; padding: 2px 6px; text-align: center;
+  font-size: 12px; font-weight: 600; background: rgb(255 255 255 / 75%); border-radius: 999px;
+}
+.cv-frame__btn {
+  display: inline-flex; flex: none; align-items: center; justify-content: center;
+  width: 34px; height: 34px; padding: 0; background: transparent;
+  border: 1px solid transparent; border-radius: 8px; cursor: pointer;
+}
+.cv-frame__btn:hover { background: rgb(255 255 255 / 75%); }
+.cv-frame__btn[aria-pressed="true"] { background: var(--text); color: var(--surface); }
+.cv-frame__btn--danger:hover { color: var(--danger); }
+.cv-swatch { width: 18px; height: 18px; border: 2px solid rgb(0 0 0 / 45%); border-radius: 50%; }
+.cv-palette {
+  position: absolute; top: 52px; right: 8px; z-index: 5;
+  display: grid; grid-template-columns: repeat(4, 36px); gap: 8px; padding: 10px;
+  background: var(--surface); border-radius: var(--radius); box-shadow: var(--shadow-lift); cursor: default;
+}
+.cv-palette__color {
+  width: 36px; height: 36px; padding: 0; font-weight: 700;
+  border: 1px solid rgb(0 0 0 / 25%); border-radius: 50%; cursor: pointer;
+}
+.cv-palette__color[aria-pressed="true"] { border: 2px solid var(--text); }
+.cv-frame__done-label {
+  position: absolute; right: 10px; bottom: 8px;
+  padding: 3px 10px; font-size: 12px; font-weight: 600;
+  background: var(--surface); border: 1px solid var(--border); border-radius: 999px;
+}
+
+.react-flow__node-frame .react-flow__resize-control { pointer-events: all; }
+.react-flow__resize-control.handle.cv-resize-handle {
+  width: 12px; height: 12px; border: 2px solid var(--surface); border-radius: 3px; z-index: 2;
+}
+.react-flow__resize-control.cv-resize-handle::after { content: ''; position: absolute; inset: -8px; }
+
+/* ---------- Etiquetas y editor de conectores ---------- */
+.cv-edge-label {
+  position: absolute; z-index: 2; max-width: 220px; padding: 2px 8px; overflow: hidden;
+  font-size: 12px; text-overflow: ellipsis; white-space: nowrap;
+  background: var(--surface); border: 1px solid var(--border); border-radius: 999px;
+  pointer-events: all; cursor: pointer;
+}
+.cv-edge-label--blocks { color: var(--danger); border-color: var(--danger); font-weight: 700; }
+.cv-edge-editor {
+  position: absolute; z-index: 1001; display: flex; flex-direction: column; gap: 8px;
+  width: 270px; padding: 10px; font-size: 13px;
+  background: var(--surface); border: 1px solid var(--border); border-radius: var(--radius);
+  box-shadow: var(--shadow-lift); pointer-events: all;
+}
+.cv-edge-editor__row { display: flex; gap: 6px; }
+.cv-edge-editor__row .btn:not(.btn-icon) { flex: 1; padding: 8px 6px; }
+
+/* ---------- Zoom semántico: alejado, solo títulos ---------- */
+.cv-card__far { display: none; }
+.cv--far .cv-card__content { visibility: hidden; }
+.cv--far .cv-card__far {
+  position: absolute; inset: 0; display: flex; align-items: center; justify-content: center;
+  padding: 14px; border: 1px solid rgb(0 0 0 / 15%); border-radius: inherit; box-shadow: var(--shadow);
+  text-align: center; font-size: 30px; font-weight: 700; line-height: 1.15;
+}
+.cv--far .cv-card--circle .cv-card__far { padding: 28px; }
+.cv-card__far span {
+  display: -webkit-box; overflow: hidden; overflow-wrap: anywhere;
+  -webkit-box-orient: vertical; -webkit-line-clamp: 3; line-clamp: 3;
+}
+.cv--far .cv-frame__title { font-size: 26px; }
+.cv--far .cv-frame__btn,
+.cv--far .cv-frame__count,
+.cv--far .cv-frame__done-label,
+.cv--far .cv-edge-label:not(.cv-edge-label--blocks) { visibility: hidden; }
+
+/* ---------- Controles y minimapa ---------- */
+.cv .react-flow__controls { overflow: hidden; border-radius: 8px; }
+.cv .react-flow__controls-button { width: 34px; height: 34px; }
+.cv .react-flow__minimap {
+  overflow: hidden; border: 1px solid var(--border); border-radius: 8px; box-shadow: var(--shadow);
+}
+
+@media (max-width: 600px) {
+  .cv .react-flow__panel.react-flow__minimap { margin: 8px; scale: 0.55; transform-origin: bottom right; }
+  .cv .react-flow__panel.react-flow__controls { margin: 8px; }
+}
+
+/* ---------- Pantallas táctiles ---------- */
+@media (pointer: coarse) {
+  .react-flow__handle.cv-handle { width: 18px; height: 18px; opacity: 0.55; }
+  .react-flow__node-card.selected .react-flow__handle.cv-handle { opacity: 1; }
+  .cv-handle::after { inset: -12px; }
+  .react-flow__resize-control.handle.cv-resize-handle { width: 22px; height: 22px; border-radius: 6px; }
+  .react-flow__resize-control.cv-resize-handle::after { inset: -10px; }
+  .cv .react-flow__controls-button { width: 42px; height: 42px; }
+}

@@ -1,11 +1,6 @@
 {
   "version": "0.0.1",
   "configurations": [
-    {
-      "name": "tablero",
-      "runtimeExecutable": "python",
-      "runtimeArgs": ["-m", "http.server", "5173", "--bind", "127.0.0.1"],
-      "port": 5173
-    }
+    { "name": "tablero", "runtimeExecutable": "C:/Program Files/nodejs/node.exe", "runtimeArgs": ["node_modules/vite/bin/vite.js"], "port": 5173 }
   ]
 }
