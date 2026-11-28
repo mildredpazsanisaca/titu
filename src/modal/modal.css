@@ -99,7 +99,7 @@
 .cm-comment-form textarea { resize: vertical; }
 
 .cm-drop { border-radius: var(--radius); outline: 2px dashed transparent; outline-offset: 6px; }
-.cm-drop-active { outline-color: var(--accent); background: rgb(151 71 255 / 8%); }
+.cm-drop-active { outline-color: var(--accent); background: rgb(0 71 255 / 8%); }
 .cm-dropzone {
   display: flex; flex-wrap: wrap; align-items: center; gap: 10px;
   padding: 12px; border: 1px dashed var(--border); border-radius: var(--radius);

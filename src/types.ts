@@ -98,7 +98,7 @@ export interface TableRows {
 // Persistencia. Todos los métodos rechazan la promesa si fallan.
 export interface Repo {
   listBoards(): Promise<Board[]>; // más recientes primero
-  createBoard(name: string): Promise<Board>; // crea además listas "Por hacer", "En progreso", "Hecho" (is_done)
+  createBoard(name: string): Promise<Board>; // crea además listas "Pendiente", "En ejecución", "En piso de venta" (is_done)
   deleteBoard(boardId: ID): Promise<void>; // borra también sus imágenes
   renameBoard(boardId: ID, name: string): Promise<void>;
   loadBoard(boardId: ID): Promise<BoardData>;

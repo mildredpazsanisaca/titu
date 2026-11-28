@@ -1,25 +1,27 @@
-/* Tema estilo Figma/FigJam. Cada módulo usa estas variables y clases base. */
+/* Tema retail hard discount (amarillo y azul eléctrico) sobre una base estilo FigJam. */
 :root {
-  --bg: #f5f5f5;
-  --dot: #d4d4d4;
+  --bg: #f4f7ff;
+  --dot: #b8c6ee;
   --surface: #ffffff;
-  --surface-2: #f0f0f0;
-  --text: #1e1e1e;
-  --muted: #6b6b6b;
-  --border: #e3e3e3;
-  --accent: #9747ff;
+  --surface-2: #e8eeff;
+  --text: #0a1440;
+  --muted: #525c80;
+  --border: #d5ddf5;
+  --accent: #0047ff;
+  --accent-hover: #0036c7;
+  --brand-yellow: #ffd500;
   --accent-text: #ffffff;
   --danger: #d92d20;
 
   --c-white: #ffffff;
-  --c-yellow: #ffe299;
+  --c-yellow: #ffe14d;
   --c-pink: #ffc2ec;
   --c-purple: #d9c2ff;
-  --c-blue: #bde3ff;
+  --c-blue: #a9c4ff;
   --c-green: #b3efbd;
   --c-orange: #ffd3a8;
 
-  --radius: 12px;
+  --radius: 10px;
   --shadow: 0 1px 3px rgb(0 0 0 / 12%), 0 4px 12px rgb(0 0 0 / 8%);
   --shadow-lift: 0 12px 28px rgb(0 0 0 / 22%);
   --spring: cubic-bezier(0.34, 1.56, 0.64, 1);
@@ -42,7 +44,7 @@ button, input, select, textarea { font: inherit; color: inherit; }
 .btn:active:not(:disabled) { transform: scale(0.95); }
 .btn:disabled { opacity: 0.4; cursor: default; }
 .btn-primary { background: var(--accent); border-color: var(--accent); color: var(--accent-text); }
-.btn-primary:hover:not(:disabled) { background: #8532f0; }
+.btn-primary:hover:not(:disabled) { background: var(--accent-hover); }
 .btn-danger { color: var(--danger); }
 .btn-icon { min-width: 36px; min-height: 36px; padding: 6px; }
 .btn[aria-pressed="true"] { background: var(--accent); border-color: var(--accent); color: var(--accent-text); }

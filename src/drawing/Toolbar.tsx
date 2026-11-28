@@ -32,9 +32,9 @@ const COLORS = [
   { value: '#1e1e1e', name: 'Negro' },
   { value: '#d92d20', name: 'Rojo' },
   { value: '#f97316', name: 'Naranja' },
-  { value: '#eab308', name: 'Amarillo' },
+  { value: '#ffd500', name: 'Amarillo' },
   { value: '#16a34a', name: 'Verde' },
-  { value: '#2563eb', name: 'Azul' },
+  { value: '#0047ff', name: 'Azul' },
   { value: '#9747ff', name: 'Morado' },
   { value: '#ffffff', name: 'Blanco' },
 ];

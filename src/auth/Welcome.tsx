@@ -2,10 +2,10 @@ import { SignInButton, SignUpButton } from '@clerk/react';
 import './auth.css';
 
 const NOTES = [
-  { text: 'Ideas 💡', color: 'yellow' },
-  { text: 'En marcha 🚀', color: 'blue' },
-  { text: '¡Hecho! 🎉', color: 'green' },
-  { text: 'Dibuja ✏️', color: 'pink' },
+  { text: 'Ofertas 🏷️', color: 'yellow' },
+  { text: 'Surtido 📦', color: 'blue' },
+  { text: '¡En piso! ✅', color: 'green' },
+  { text: 'Precios 💲', color: 'pink' },
 ] as const;
 
 export function Welcome() {
@@ -20,7 +20,7 @@ export function Welcome() {
       </ul>
       <div className="welcome-panel">
         <h1>FigBan</h1>
-        <p>Tu tablero creativo: tarjetas, notas, dibujos y conexiones en un mismo lienzo.</p>
+        <p>Planea ofertas, surtido y tiendas en un solo tablero. Precio bajo, ejecución clara.</p>
         <div className="welcome-actions">
           <SignInButton mode="modal">
             <button type="button" className="btn">Iniciar sesión</button>

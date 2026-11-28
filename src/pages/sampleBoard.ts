@@ -41,48 +41,48 @@ async function fillBoard(repo: Repo, boardId: string): Promise<void> {
   const now = today();
 
   const design = makeCard(boardId, {
-    title: 'Diseñar la portada',
+    title: 'Fijar precios gancho',
     description: 'Abre la tarjeta para editar fechas, etiquetas y la lista de tareas.',
     list_id: todo?.id ?? null,
-    color: 'purple',
+    color: 'yellow',
     priority: 'high',
     start_date: now,
     due_date: addDays(now, 5),
-    tags: [{ name: 'Diseño', color: 'pink' }],
-    assignees: ['Ana'],
+    tags: [{ name: 'Precios', color: 'yellow' }],
+    assignees: ['Compras'],
     checklist: [
-      { id: crypto.randomUUID(), text: 'Bocetos', done: true },
-      { id: crypto.randomUUID(), text: 'Versión final', done: false },
+      { id: crypto.randomUUID(), text: 'Comparar precios de la competencia', done: true },
+      { id: crypto.randomUUID(), text: 'Validar margen por producto', done: false },
     ],
     position: 0,
   });
   const idea = makeCard(boardId, {
-    title: 'Lluvia de ideas 💡',
+    title: 'Ideas de exhibición por volumen 📦',
     list_id: todo?.id ?? null,
     shape: 'sticky',
-    color: 'yellow',
-    tags: [{ name: 'Ideas', color: 'orange' }],
+    color: 'orange',
+    tags: [{ name: 'Exhibición', color: 'orange' }],
     position: 1,
   });
   const build = makeCard(boardId, {
-    title: 'Construir el prototipo',
+    title: 'Imprimir cartelería de precios',
     list_id: doing?.id ?? null,
     shape: 'square',
     color: 'blue',
     priority: 'medium',
     due_date: addDays(now, 10),
-    tags: [{ name: 'Desarrollo', color: 'blue' }],
+    tags: [{ name: 'Marketing', color: 'blue' }],
     position: 2,
   });
   const kickoff = makeCard(boardId, {
-    title: '¡Arrancar!',
+    title: 'Proveedor confirmado',
     list_id: done?.id ?? null,
     shape: 'circle',
     color: 'green',
-    tags: [{ name: 'Equipo', color: 'green' }],
+    tags: [{ name: 'Abasto', color: 'green' }],
   });
   const loose = makeCard(boardId, {
-    title: 'Nota suelta: arrástrame a una columna',
+    title: 'Reponer básicos antes del fin de semana',
     shape: 'sticky',
     color: 'pink',
     x: Math.min(0, ...ordered.map(list => list.x)) - 280,
@@ -106,7 +106,7 @@ async function fillBoard(repo: Repo, boardId: string): Promise<void> {
     source_handle: 'right',
     target_handle: 'left',
     kind: 'blocks',
-    label: 'antes de',
+    label: 'precio primero',
   };
 
   // El orden respeta las claves foráneas: listas, tarjetas y por último conectores.
@@ -116,7 +116,7 @@ async function fillBoard(repo: Repo, boardId: string): Promise<void> {
 }
 
 export async function createSampleBoard(repo: Repo): Promise<Board> {
-  const board = await repo.createBoard('Tablero de ejemplo');
+  const board = await repo.createBoard('Campaña semanal de ofertas');
   try {
     await fillBoard(repo, board.id);
   } catch (error) {

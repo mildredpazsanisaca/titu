@@ -43,6 +43,23 @@
 .save-state-error { color: var(--danger); font-weight: 600; }
 .board-content { position: relative; flex: 1; min-height: 0; overflow: auto; }
 
+/* Marca: cabeceras azul eléctrico con acentos amarillos. */
+.app-notice { font-weight: 600; }
+.list-page .list-header {
+  padding: 8px 20px; border-bottom: 6px solid var(--brand-yellow); border-radius: var(--radius);
+  background: var(--accent); color: var(--brand-yellow);
+}
+.list-page .list-header h1 { font-weight: 900; text-transform: uppercase; }
+.list-page .list-create { margin-top: 16px; }
+.board-item { border-top: 6px solid var(--brand-yellow); }
+.board-header { background: var(--accent); border-bottom: 4px solid var(--brand-yellow); }
+.board-header .btn[aria-pressed="true"] {
+  background: var(--brand-yellow); border-color: var(--brand-yellow); color: var(--text); font-weight: 700;
+}
+.board-header .save-state { color: #fff; }
+.board-header .save-state-error { color: var(--brand-yellow); }
+.board-header :focus-visible { outline-color: var(--brand-yellow); }
+
 @media (max-width: 600px) {
   .board-header-title { flex-basis: 100%; }
   .board-title-input { max-width: none; }

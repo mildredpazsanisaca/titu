@@ -1,6 +1,6 @@
 # FigBan — tablero creativo
 
-Tablero Kanban con lienzo libre al estilo Figma/FigJam. Interfaz en español, hecha con React 19,
+Tablero Kanban para retail hard discount, con lienzo libre al estilo Figma/FigJam. Interfaz en español, hecha con React 19,
 Vite y TypeScript estricto, con Clerk (inicio de sesión), Supabase (datos e imágenes) y
 React Flow (lienzo).
 

@@ -8,9 +8,9 @@ export function boardName(name: string): string {
 
 export function defaultLists(boardId: ID): List[] {
   const presets: { title: string; color: CardColor; is_done: boolean }[] = [
-    { title: 'Por hacer', color: 'blue', is_done: false },
-    { title: 'En progreso', color: 'yellow', is_done: false },
-    { title: 'Hecho', color: 'green', is_done: true },
+    { title: 'Pendiente', color: 'blue', is_done: false },
+    { title: 'En ejecución', color: 'yellow', is_done: false },
+    { title: 'En piso de venta', color: 'green', is_done: true },
   ];
   return presets.map((preset, position) => ({
     id: crypto.randomUUID(),
