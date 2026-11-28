@@ -74,6 +74,9 @@ a entrar.
 3. Crea otra consulta, pega todo `supabase/rls_test.sql` y pulsa **Run**.
    - Sin errores: la seguridad funciona. El script deshace sus cambios (`rollback`).
    - Cualquier error, en especial `FALLO RLS: ...`: no publiques la app hasta resolverlo.
+**Inventario y kardex:** crea otra consulta, pega todo `supabase/inventory.sql` y pulsa **Run**
+(siempre después de `schema.sql`). Crea las tablas `products` y `movements`.
+
 4. Comprueba que en **Table Editor** aparecen `boards`, `lists`, `cards`, `connectors` y
    `strokes`, y que en **Storage** existe el bucket `attachments` marcado como privado.
    No lo hagas público.

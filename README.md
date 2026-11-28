@@ -12,6 +12,13 @@ React Flow (lienzo).
 - Marcos, conectores entre tarjetas y dibujo a mano alzada.
 - Búsqueda, deshacer y rehacer.
 
+## Inventario y kardex
+
+En **Inventario y kardex** se dan de alta productos, se registran entradas, salidas, merma y
+conteos cíclicos, y se consulta o descarga el kardex (costo promedio ponderado). Cada usuario ve
+solo su inventario. Para usarlo con Supabase ejecuta `supabase/inventory.sql` después de
+`supabase/schema.sql`.
+
 ## Empezar
 
 Requiere Node.js 22.12 o superior de la rama 22, o Node.js 24 (la que usan Netlify y CI).

@@ -1,0 +1,7 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 200 200">
+<rect width="200" height="200" fill="#e8eeff"/>
+<ellipse cx="100" cy="180" rx="58" ry="8" fill="#0a1440" opacity=".15"/>
+<rect x="52" y="28" width="96" height="150" rx="6" fill="#ffd500"/><rect x="52" y="28" width="96" height="36" rx="6" fill="#0047ff"/>
+<text x="100" y="53" font-family="Arial, sans-serif" font-weight="900" text-anchor="middle" font-size="20" fill="#fff">CEREAL</text><text x="100" y="82" font-family="Arial, sans-serif" font-weight="900" text-anchor="middle" font-size="14" fill="#0a1440">de maíz</text>
+<path d="M62 128h76c0 24-17 38-38 38s-38-14-38-38z" fill="#fff"/><g fill="#f59e0b"><circle cx="78" cy="124" r="10"/><circle cx="96" cy="118" r="11"/><circle cx="115" cy="123" r="10"/><circle cx="127" cy="127" r="7"/></g>
+</svg>

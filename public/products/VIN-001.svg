@@ -1,0 +1,7 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 200 200">
+<rect width="200" height="200" fill="#e8eeff"/>
+<ellipse cx="100" cy="180" rx="58" ry="8" fill="#0a1440" opacity=".15"/>
+<rect x="89" y="18" width="22" height="42" fill="#14532d"/><rect x="88" y="16" width="24" height="16" rx="3" fill="#7f1d1d"/>
+<path d="M89 56c0 14-22 20-22 40v78q0 6 6 6h54q6 0 6-6V96c0-20-22-26-22-40z" fill="#166534"/>
+<rect x="67" y="108" width="66" height="50" fill="#fff7e6"/><text x="100" y="130" font-family="Arial, sans-serif" font-weight="900" text-anchor="middle" font-size="15" fill="#7f1d1d">VINO</text><text x="100" y="149" font-family="Arial, sans-serif" font-weight="900" text-anchor="middle" font-size="13" fill="#7f1d1d">TINTO</text>
+</svg>
